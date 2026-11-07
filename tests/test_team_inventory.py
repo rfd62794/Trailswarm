@@ -8,9 +8,11 @@ from pokeagent.explorer import restock as rs
 from pokeagent.explorer import shop
 from pokeagent.explorer.behaviours import Catch, Restock
 from pokeagent.explorer.behaviours.battle import BattleView
-from pokeagent.explorer.catch_list import catch_wanted, hm_table, upcoming_needs
+from pokeagent.explorer import catch_list
+from pokeagent.explorer.catch_list import catch_wanted, upcoming_needs
 from pokeagent.explorer.context import ExplorerContext, ExplorerOptions
 from pokeagent.explorer.kb import ROM_KB
+from pokeagent.knowledge import hm_compat
 from pokeagent.explorer.memory import MapMemory
 from pokeagent.screentext import CHARMAP
 
@@ -115,13 +117,36 @@ def test_failed_purchase_marks_the_mart_and_never_loops(tmp_path, monkeypatch):
 
 
 # ---- catch_wanted ----
-def test_catch_wanted_a_hm_learner_when_nobody_can():
+SYNTHETIC_HM = {"cut": frozenset({"BULBASAUR", "BELLSPROUT"}), "flash": frozenset({"ABRA", "PIKACHU"})}
+
+
+@pytest.fixture
+def synthetic_hm(monkeypatch):
+    """A tiny HM table, so these tests need neither the ROM nor kb/hm_compat.json."""
+    monkeypatch.setattr(catch_list, "hm_table", lambda: SYNTHETIC_HM)
+
+
+def test_catch_wanted_a_hm_learner_when_nobody_can(synthetic_hm):
     assert "CUT" in catch_wanted("BELLSPROUT", ["SQUIRTLE"], 3, ["cut"])
     assert catch_wanted("BELLSPROUT", ["BULBASAUR"], 30, ["cut"]) is None       # the party already has a Cut user
     assert catch_wanted("PIDGEY", ["SQUIRTLE"], 30, ["cut"]) is None            # not a Cut learner
     assert catch_wanted("ABRA", ["SQUIRTLE"], 30, ["flash"]) is not None  # Flash learners are ABRA, PIKACHU ...
     assert catch_wanted("BELLSPROUT", ["SQUIRTLE"], 30, []) is None            # nothing ahead needs it
-    assert "SQUIRTLE" not in hm_table()["cut"] and "BULBASAUR" in hm_table()["cut"]  # Gen 1: Squirtle cannot learn Cut
+
+
+@pytest.mark.skipif(not hm_compat.ROM_PATH.exists() or ROM_KB is None, reason="ROM / kb not present")
+def test_real_hm_table_from_the_rom():
+    t = hm_compat.load()
+    assert "SQUIRTLE" not in t["cut"] and {"BULBASAUR", "BELLSPROUT", "ODDISH"} <= t["cut"] and "ABRA" in t["flash"]
+
+
+def test_no_hm_data_degrades_to_dex_only(monkeypatch, caplog):
+    monkeypatch.setattr(hm_compat, "load", lambda: None)
+    monkeypatch.setattr(catch_list, "_warned", False)
+    assert catch_list.hm_table() == {} and catch_list.hm_table() == {}
+    assert sum("HM-learner catching is off" in r.message for r in caplog.records) == 1  # one-time log line
+    assert catch_wanted("BELLSPROUT", ["SQUIRTLE"], 3, ["cut"]) is None                 # (a) off
+    assert catch_wanted("BELLSPROUT", ["SQUIRTLE"], 3, ["cut", "dex10"]) is not None     # (b) still works
 
 
 def test_catch_wanted_b_new_species_while_dex10_is_ahead():
@@ -161,7 +186,7 @@ def test_catch_skips_an_unwanted_species(tmp_path):
 
 
 @needs_rom
-def test_catch_still_catches_a_wanted_species(tmp_path):
+def test_catch_still_catches_a_wanted_species(tmp_path, synthetic_hm):
     ctx = battle_ctx(tmp_path, 188, owned_count=10)  # BELLSPROUT: a Cut learner and the party has none
     Catch().step(ctx)
     assert ctx.catch_attempt is not None and ctx.catch_attempt["species"] == 188

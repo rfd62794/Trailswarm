@@ -2,30 +2,35 @@
 
 Wanted species: (a) one that can learn an HM the campaign still needs (cut, flash, surf, strength) when nobody in the
 party can; (b) any unowned species while fewer than 10 are owned and a goal needing ``dex10`` is still ahead.
-The HM-learnability table is src/pokeagent/data/hm_compat.json, extracted from the ROM's BaseStats TM/HM bitfield by
-tools/hm_compat.py (ROM-derived, not a hand list).
+The HM-learnability table is kb/hm_compat.json (gitignored: ROM-derived), built from the ROM's BaseStats TM/HM bitfield by
+pokeagent.knowledge.hm_compat / tools/hm_compat.py.
 """
 from __future__ import annotations
 
-import json
-from functools import lru_cache
-from pathlib import Path
+import logging
 
 from pokeagent.campaign import load_campaign
+from pokeagent.knowledge import hm_compat
 
-HM_PATH = Path(__file__).resolve().parents[1] / "data" / "hm_compat.json"
+log = logging.getLogger(__name__)
+
 DEX_OWNED, DEX_BYTES, DEX_TARGET = 0xD2F7, 19, 10  # wPokedexOwned (verified in ram_map.json): one bit per species
 HM_MOVE = {"cut": "CUT", "flash": "FLASH", "surf": "SURF", "strength": "STRENGTH"}
 
 
-@lru_cache(maxsize=1)
+_warned = False
+
+
 def hm_table() -> dict[str, frozenset]:
-    """{hm: species names that can learn it}; empty when the data file is missing."""
-    try:
-        raw = json.loads(HM_PATH.read_text(encoding="utf-8"))["hms"]
-    except (OSError, ValueError, KeyError):
+    """{hm: species names that can learn it} from kb/hm_compat.json; {} (and one log line) when there is no ROM data."""
+    global _warned
+    t = hm_compat.load()
+    if t is None:
+        if not _warned:
+            _warned = True
+            log.warning("catch_list: no kb/hm_compat.json and no ROM to build it - HM-learner catching is off (new-species catching still works)")
         return {}
-    return {hm: frozenset(names) for hm, names in raw.items()}
+    return t
 
 
 def upcoming_needs(goals: dict) -> list[str]:
