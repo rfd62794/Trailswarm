@@ -132,6 +132,7 @@ def menu_choice(emu: Emulator) -> str | None:
 
 def cursor_on_buy(emu: Emulator, pad: "_Pad") -> bool:
     """Guard: never press A on the BUY/SELL/QUIT menu unless the cursor is on BUY (UP moves it back; SELL/QUIT are never confirmed)."""
+    pad.wait_for(lambda: menu_choice(emu) is not None)  # the cursor is drawn a few frames after the menu opens (seen headless)
     for _ in range(3):
         choice = menu_choice(emu)
         if choice == "BUY":
