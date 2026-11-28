@@ -18,7 +18,8 @@ of association.
 
 ## What is not in this repository
 
-- ROM images or any other copy of game software
+- ROM images, or any complete or playable copy of game software. The emulator save states do hold game-derived data,
+  including short exact runs of ROM bytes, described below
 - Boot ROMs, firmware, or decryption keys
 - Extracted game graphics, audio, or text as data files, other than the one documentation image and what the emulator
   save states carry, both described below
