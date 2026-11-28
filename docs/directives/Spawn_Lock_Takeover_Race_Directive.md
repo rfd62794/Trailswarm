@@ -4,7 +4,7 @@
 
 `tests/test_resources.py::test_lock_takeover_is_exclusive` is the one flaky test in the suite. It failed on the
 verify lane for PR #156 at 280c088 (full suite) and passed alone at the same sha. Verbatim failure
-(C:\Users\cheat\AppData\Local\AgentFlow\personal-laptop\verify\PokeAgent\280c088f8fcd84fc95d47cb069eceae008891b27.log):
+(%USERPROFILE%\AppData\Local\AgentFlow\personal-laptop\verify\PokeAgent\280c088f8fcd84fc95d47cb069eceae008891b27.log):
 
 ```
 >       assert not errs and worst[0] == 1

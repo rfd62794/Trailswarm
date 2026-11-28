@@ -9,7 +9,7 @@ The agent loop (directive 3) asks a model for one button per step and shows its 
 call must be isolated (no tools, no session), bounded (timeout), and its reply parsed tolerantly, because a
 model that answers in prose or fenced JSON must not crash a 50-step run. Nothing of this exists yet.
 
-Verified on the laptop 2026-11-02: `claude` is at `C:\Users\cheat\.local\bin\claude.exe`. The exact command, with
+Verified on the laptop 2026-11-02: `claude` is at `%USERPROFILE%\.local\bin\claude.exe`. The exact command, with
 the prompt on stdin, returned `{"button":"A"}`:
 
 ```
