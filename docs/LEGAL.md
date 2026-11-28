@@ -20,7 +20,8 @@ of association.
 
 - ROM images or any other copy of game software
 - Boot ROMs, firmware, or decryption keys
-- Extracted game graphics, audio, or text as data files, other than the one documentation image described below
+- Extracted game graphics, audio, or text as data files, other than the one documentation image and what the emulator
+  save states carry, both described below
 - Links to, or instructions for obtaining, copies of game software
 
 `roms/`, `baselines/` and `runs/` are gitignored, along with the three files generated from a local ROM under `kb/`:
@@ -43,6 +44,14 @@ rights holder.
 
 Emulator save states may be included where they help demonstrate or test the software, as is common among similar
 projects. A save state is a snapshot of a running session and cannot be played without the game itself.
+
+A save-state file does carry game-derived content. As written by PyBoy, it contains the emulator's video memory
+(including graphics the game had loaded there) and an image of the screen, as well as the emulator's working memory
+and the cartridge's save memory. Save states therefore carry game graphics, and the documentation image above is not
+the only game-derived visual material here. A save state is not a ROM image, but it can hold short exact copies of ROM
+bytes: [`BYTECHECK.md`](BYTECHECK.md) records a longest run of 663 bytes in the committed test states, measured
+2026-11-13. The committed test states are described in
+[`tests/fixtures/rom_states/README.md`](../tests/fixtures/rom_states/README.md).
 
 RAM labels in `src/pokeagent/data/ram_map.json` are derived from pret/pokered's `pokered.sym`. That repository
 publishes no licence file, so the symbol file itself is not redistributed here.

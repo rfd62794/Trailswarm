@@ -18,3 +18,17 @@ kb/rom_tables.json
 .superpowers/
 kb/hm_compat.json
 kb/items.json
+
+# ROMs, boot ROMs, battery saves and symbol files are never committed (tests/test_no_rom_files_tracked.py checks).
+# Save states (*.state) are allowed and are deliberately not listed.
+*.gb
+*.gbc
+*.gba
+*.sgb
+*boot*.bin
+*bios*.bin
+*.sav
+*.srm
+*.ram
+*.rtc
+*.sym
