@@ -1,6 +1,6 @@
 # Contributing to Trailswarm
 
-Trailswarm is a one-person project. Robert Floyd Dugger directs the work and AI coding agents do most of the building. Outside contributions are not expected, but issues are welcome.
+Trailswarm is a one-person project. Robert Dugger directs the work and AI coding agents do most of the building. Outside contributions are not expected, but issues are welcome.
 
 ## Ways to help
 
