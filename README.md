@@ -42,7 +42,7 @@ You need Python 3.12 and [uv](https://docs.astral.sh/uv/).
 uv sync
 ```
 
-**Bring your own ROM.** No ROM or game asset is included or distributed, and none should ever be committed. Put your legally obtained ROM at `roms/Pokemon Red.gb`, or point `--rom` / `$POKEAGENT_ROM` at it. The verified ROM is Pokemon Red (UE), SHA-1 `EA9BCAE617FDF159B045185467AE58B2E4A48B9A`.
+**Bring your own ROM.** No ROM is included or distributed, and none should ever be committed. Test save states and one documentation image carry game-derived data; see [docs/LEGAL.md](docs/LEGAL.md). Put your legally obtained ROM at `roms/Pokemon Red.gb`, or point `--rom` / `$POKEAGENT_ROM` at it. The verified ROM is Pokemon Red (UE), SHA-1 `EA9BCAE617FDF159B045185467AE58B2E4A48B9A`.
 
 ```
 uv run pokeagent check-rom             # verify the SHA-1 and that it boots
