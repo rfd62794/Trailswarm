@@ -108,6 +108,10 @@ uv run pytest -q
 
 Tests run without a ROM or a model. Tests that need a real ROM skip unless `POKEAGENT_ROM` points at one.
 
+## Related projects
+
+- **RFD Game Studio** ([github.com/rfd62794/RFDGameStudio](https://github.com/rfd62794/RFDGameStudio)): the author's game studio.
+
 ## Credits and legal
 
 RAM labels in `src/pokeagent/data/ram_map.json` are derived from pret/pokered's `pokered.sym`. That repository publishes no licence file, so the symbol file itself is not redistributed here.
