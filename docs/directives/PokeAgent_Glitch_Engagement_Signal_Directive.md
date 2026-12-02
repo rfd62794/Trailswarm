@@ -365,3 +365,17 @@ Controller step after merge (NOT Devin, needs the ROM, laptop or Home Tower; lis
    then `in_battle` becoming 2. Record `engage_dist` against that trainer's real view range.
 Report (findings first): (1) the signal chosen and why `engaged_class` was rejected, (2) the answer to the `active_reasons` question in 4.D, (3) test tails (focused and full),
 (4) the commit sha, (5) anything in the pasted pokered source that contradicted section 2d.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | devin |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-12-02 04:15 · agentflow-tick · none → Queued — suggested by heartbeat: Self-contained cloud build with synthetic tests; Devin first per standing rule; real-ROM validation stays with the controller.
+<!-- queue:end -->
