@@ -136,3 +136,17 @@ the exact output, and the top-ranked cause: partial progress is reported, never 
 Findings first. Status row (one block): `state=<path> sha256=<hex> map=<id> xy=(x,y) abra_slot=<n> trainer=<class@tile> teleport_listed=<yes/no>`. Then: which base checkpoint and why,
 the seeds tried and their `goals`, how balls were obtained (presses only), what directive 2's ranked cause turned out to be on the real ROM (confirmed / refuted), the test tails
 (focused and full), the commit sha, and anything the controller must still decide.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | devin |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-12-02 04:14 · agentflow-tick · none → Queued — suggested by heartbeat: Self-contained code plus local ROM runs; needs directive 2's doc on main first.
+<!-- queue:end -->
