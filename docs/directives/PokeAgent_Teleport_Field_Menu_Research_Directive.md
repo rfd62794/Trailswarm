@@ -447,3 +447,17 @@ Done means ALL of: `docs/research/teleport-field-menu.md` exists with the five p
 the Unsigned-Reason trailer; nothing under `roms/`, `runs/`, `kb/` staged. Status row: `Review`, with one line: the top-ranked cause and whether a decoding bug was found.
 Report (findings first): (1) the ranked cause list in three lines, (2) whether TELEPORT has any list-time restriction (yes/no, with the citation), (3) the measurement
 plan in one paragraph, (4) the test tails, (5) the commit sha.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | devin |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-12-02 04:14 · agentflow-tick · none → Queued — suggested by heartbeat: Self-contained cloud research doc with a small decoding check; Devin first, then a fresh subagent review.
+<!-- queue:end -->
