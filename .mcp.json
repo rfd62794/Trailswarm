@@ -1,1 +1,1 @@
-{"mcpServers": {"pokeagent": {"command": "uv", "args": ["run", "pokeagent", "mcp", "--state", "baselines/bedroom.state"]}}}
+{"mcpServers": {"pokeagent": {"command": "uv", "args": ["run", "pokeagent", "mcp", "--headless", "--state", "baselines/bedroom.state"]}}}
