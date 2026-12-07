@@ -173,7 +173,7 @@ List every claim you could not verify and therefore omitted. State no conclusion
 
 | Field | Value |
 |---|---|
-| Status | In progress |
+| Status | Approved |
 | Assigned to | devin |
 | Branch | directive/pokeagent-pokeagent-docs-refresh-directive |
 | Base branch | - |
@@ -195,4 +195,5 @@ List every claim you could not verify and therefore omitted. State no conclusion
 - 2026-12-06 17:52 · agentflow-tick · Blocked → Queued — auto-retry 1/1: review NEEDS_CHANGES - docs/campaign_goals.md:3 Against current main, campaign.json contains 132 goals: catch_abra is between team_ready and to_bill. This line still documents 131 goals, so the merged documentation is immediately wrong.; docs/campaign_goals.md:51 The renumbered ladder table omits current main's catch_abra goal after team_ready and before to_bill; every subsequent row number is therefore stale after merge.; README.md:25 README repeats the stale 131-goal count even though current main's campaign ladder has 132 goals.; docs/campaign_goals.md:4 The hand-coded-detector wording is wrong or at least ambiguous after renumbering: ss_ticket becomes row 26 but remains hand-coded, while the text says goals 1-25 plus team_ready/cut_learner are the hand-coded exceptions and every other goal uses the data file.
 - 2026-12-06 17:53 · agentflow-tick · Queued → Approved — auto-retry 1/1: review NEEDS_CHANGES - docs/campaign_goals.md:3 Against current main, campaign.json contains 132 goals: catch_abra is between team_ready and to_bill. This line still documents 131 goals, so the merged documentation is immediately wrong.; docs/campaign_goals.md:51 The renumbered ladder table omits current main's catch_abra goal after team_ready and before to_bill; every subsequent row number is therefore stale after merge.; README.md:25 README repeats the stale 131-goal count even though current main's campaign ladder has 132 goals.; docs/campaign_goals.md:4 The hand-coded-detector wording is wrong or at least ambiguous after renumbering: ss_ticket becomes row 26 but remains hand-coded, while the text says goals 1-25 plus team_ready/cut_learner are the hand-coded exceptions and every other goal uses the data file.
 - 2026-12-06 21:51 · dispatcher · Approved → In progress — dispatched devin on personal-laptop in C:\GitHub\.worktrees\PokeAgent--pokeagent-pokeagent-docs-refresh-directive; lane=default; model=swe-2-1-high; perm=accept-edits; persona=steady-builder; agent_id=01M976KVK5PC91Z7MSZ938A62K
+- 2026-12-06 21:52 · dispatcher · In progress → Approved — dispatch rolled back: flow hard-stopped (stage provision)
 <!-- queue:end -->
