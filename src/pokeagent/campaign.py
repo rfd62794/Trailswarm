@@ -33,14 +33,17 @@ UNVERIFIED = "unverified"
 
 @lru_cache(maxsize=1)
 def load_campaign() -> tuple[dict, ...]:
+    """Read the goals from campaign.json; the result is cached after the first call."""
     return tuple(json.loads(CAMPAIGN_PATH.read_text(encoding="utf-8"))["goals"])
 
 
 def goal_ids() -> list[str]:
+    """The ids of all goals, in ladder order."""
     return [g["id"] for g in load_campaign()]
 
 
 def goal_spec(goal: str) -> dict | None:
+    """The spec dict of the goal with this id, or None if there is no such goal."""
     return next((g for g in load_campaign() if g["id"] == goal), None)
 
 
@@ -92,6 +95,7 @@ def selectable(goal: str, capabilities=None) -> bool:
 
 
 def _flag(emu, flag: dict) -> bool:
+    """Read the byte at ``flag["addr"]`` (int or hex string) and test bit ``flag["bit"]``."""
     addr = int(flag["addr"], 16) if isinstance(flag["addr"], str) else int(flag["addr"])
     return bool(emu.read(addr) >> int(flag["bit"]) & 1)
 

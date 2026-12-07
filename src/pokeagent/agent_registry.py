@@ -11,11 +11,20 @@ from pokeagent.registry import process_state
 
 
 def _dir(root: Path) -> Path:
+    """Return the agent discovery directory, ``<root>/runs/agents``."""
     return Path(root) / "runs" / "agents"
 
 
 def register(root: Path, agent_id: str, kind: str, port: int, frame_slot: str, pid: int | None = None,
              token: str = "") -> Path:
+    """Write ``<id>.json`` describing this agent and return its path.
+
+    Creates the directory if needed and deletes other entries on the same
+    port whose process is gone. The entry records ``os.getpid()`` when
+    ``pid`` is None. The file is written to a temp file, then moved onto
+    the target with ``replace_retry``. On non-Windows systems the temp file
+    is set to mode 0600.
+    """
     d = _dir(root)
     d.mkdir(parents=True, exist_ok=True)
     path = d / f"{agent_id}.json"
@@ -34,6 +43,7 @@ def register(root: Path, agent_id: str, kind: str, port: int, frame_slot: str, p
 
 
 def _entry(p: Path) -> dict:
+    """Return the JSON object stored in ``p``, or ``{}`` if unreadable or not a dict."""
     try:
         e = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -42,6 +52,7 @@ def _entry(p: Path) -> dict:
 
 
 def unregister(root: Path, agent_id: str) -> None:
+    """Delete the entry file for ``agent_id``; does nothing if it is missing."""
     try:
         (_dir(root) / f"{agent_id}.json").unlink()
     except FileNotFoundError:
@@ -49,6 +60,11 @@ def unregister(root: Path, agent_id: str) -> None:
 
 
 def list_agents(root: Path) -> list[dict]:
+    """Return entries for live agents, sorted by ``id``.
+
+    Entries whose process is reported gone are deleted from disk. Unreadable
+    or non-dict files are skipped and left in place.
+    """
     out: list[dict] = []
     for p in _dir(root).glob("*.json"):
         try:

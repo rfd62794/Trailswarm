@@ -10,11 +10,17 @@ from pokeagent.qmodels import load_model
 
 
 def _read(path):
+    """Load the JSON model at ``path``; return (data, schema, actions), actions defaulting to 6."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     return data, data.get("schema"), data.get("actions", 6)
 
 
 def _parse_obs(obs):
+    """Return ``obs`` as a tuple; strings are parsed with ``ast.literal_eval`` first.
+
+    Raises ValueError when the (parsed) value is not a list or tuple. A malformed
+    string may raise the exception that ``ast.literal_eval`` raises instead.
+    """
     if isinstance(obs, str):
         obs = ast.literal_eval(obs)
     if isinstance(obs, (list, tuple)):
@@ -23,6 +29,11 @@ def _parse_obs(obs):
 
 
 def _best(row, n_actions: int):
+    """Return (button, value) of the largest entry among the first ``n_actions`` of ``row``.
+
+    Returns (None, None) for an empty row. The button is a name from BUTTONS, or the
+    raw index when it is beyond BUTTONS.
+    """
     if not row:
         return None, None
     i = max(range(min(len(row), n_actions)), key=lambda j: row[j])
