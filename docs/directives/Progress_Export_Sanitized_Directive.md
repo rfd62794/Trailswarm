@@ -206,7 +206,7 @@ Nothing during the run. Publishing any export is the owner's decision, made late
 
 | Field | Value |
 |---|---|
-| Status | Review |
+| Status | Done |
 | Assigned to | devin |
 | Branch | directive/pokeagent-progress-export-sanitized |
 | Base branch | - |
@@ -219,4 +219,5 @@ Nothing during the run. Publishing any export is the owner's decision, made late
 - 2026-11-12 16:37 · devin-laptop-overseer (delegated) · Queued → Approved — devin-laptop-overseer: Robert permanent PokeAgent approval + 2026-11-12 all-personal-repos approval; cloud drain; under delegate.band-normal, delegate.rate-limit
 - 2026-11-12 16:37 · devin-laptop-overseer (delegated) · Approved → Blocked — devin-laptop-overseer: claimed for manual devin --cloud run; under delegate.envelope
 - 2026-11-12 17:34 · devin-laptop-overseer (delegated) · Blocked → Review — devin-laptop-overseer: cloud run verdict done, head db992dc87728e8e0dc717d322bf7a7f77ea8b14b; under delegate.envelope [origin] base commit derived: merge-base of db992dc87728e8e0dc717d322bf7a7f77ea8b14b and origin/main spent: nothing recorded
+- 2026-12-02 01:42 · agy-laptop-overseer (delegated) · Review → Done — under delegate.done_if_merged
 <!-- queue:end -->
