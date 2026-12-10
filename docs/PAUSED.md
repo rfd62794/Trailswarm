@@ -1,7 +1,7 @@
-# Trailswarm retirement
+# Trailswarm: paused
 
-Trailswarm was retired in December 2026. No further development is planned. The code, docs and history stay as
-they are; nothing was removed.
+Trailswarm has been paused indefinitely since December 2026. There is no date for picking it up again. The code,
+docs and history stay as they are; nothing was removed. See [How to resume](#how-to-resume).
 
 ## What it was
 
@@ -10,7 +10,7 @@ ROM tables), learn the world into a shared map memory, and run as a swarm of hea
 viewer. There is an optional LLM backend and an MCP server, but the results below are about the rule-based agent.
 The package and CLI are named `pokeagent`; the project was renamed to Trailswarm on 2026-11-06.
 
-Work ran from 2026-11-02 to December 2026. At retirement `main` had about 2,100 commits and 334 merged pull
+Work ran from 2026-11-02 to December 2026. When it was paused, `main` had about 2,100 commits and 334 merged pull
 requests, and pytest collected 3,603 tests.
 
 ## How far it got
@@ -109,14 +109,14 @@ Things to expect:
 - A fresh clone has no learned map memory, no checkpoints and no ROM-derived tables (`runs/`, `baselines/` and
   generated files in `kb/` are ignored). The table above cannot be replayed from the same states; the swarm has to
   earn its checkpoints again.
-- Measured at retirement in a fresh worktree with no ROM: 3529 passed, 73 skipped, 1 failed. The failure is
+- Measured at the pause in a fresh worktree with no ROM: 3529 passed, 73 skipped, 1 failed. The failure is
   `test_geodude_fight_pick_uses_the_real_kb_tables`, which needs the git-ignored, ROM-derived `kb/rom_tables.json`.
 - The optional vision tools need `uv sync --group vision` (installs torch).
 - `.mcp.json` starts the MCP server with a visible emulator window. Add `--headless` to its arguments to avoid that.
 
-## Open items left behind
+## Open items
 
-Open pull requests at retirement, none merged:
+Open pull requests at the pause, none merged and left open:
 
 | PR | Content |
 |---|---|
@@ -134,7 +134,20 @@ Also left:
   ROM file is tracked), `fix/mcp-config-headless`, `fix/bill-house-post-ticket-stall` and
   `directive/pokeagent-teleport-field-menu-research`.
 - Build specs in `docs/directives/` that still read as queued, in review or draft. Some of the oldest appear to
-  describe work that was already built; their status rows were not kept current. Treat them as history.
+  describe work that was already built; their status rows were not kept current. Queued work is left as it is.
 - Known gaps: one search seed in the Surge gym could not reach a trash can (PR #329); several story goals have no verified detector.
 - The roadmap's "Rewinder" viewer mode: the playback core (`pokeagent rewind`) was merged; the viewer scrubber is
   not recorded as built.
+
+## How to resume
+
+Open pull requests and queued work were left as they were, so check them before starting anything:
+
+1. Update `main` and run the setup and tests under [How to run it again](#how-to-run-it-again). Compare with the
+   test counts there.
+2. Check the open pull requests listed above against the current `main`. Two already conflicted at the pause.
+3. Check each queued, in-review or draft spec in `docs/directives/` against the code before running it; some may
+   already be built, and none should be assumed current.
+4. Look at the unmerged branches, starting with `docs/public-boundaries` and `fix/mcp-config-headless`.
+5. Expect to rebuild checkpoints if the local `runs/` and `baselines/` data is not available.
+6. Re-read [DIRECTION.md](../DIRECTION.md) and decide what the next finish line is.

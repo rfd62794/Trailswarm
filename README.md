@@ -1,7 +1,7 @@
 # Trailswarm
 
-> **Retired (December 2026).** This project is no longer developed. The text below describes it as it was and is not
-> kept current. See [docs/RETIREMENT.md](docs/RETIREMENT.md) for how far it got, what is reusable and how to run it.
+> **Paused indefinitely (December 2026).** No work is planned for now. The text below is not being kept current.
+> See [docs/PAUSED.md](docs/PAUSED.md) for how far it got, what is reusable, how to run it and how to resume.
 
 Trailswarm is a rule-based agent that plays Pokemon Red through the PyBoy emulator. It reads the game's own data (RAM, the tile map, ROM tables), learns the world into a shared map memory, and runs as a swarm of parallel headless agents that you can watch and steer from a desktop viewer.
 
