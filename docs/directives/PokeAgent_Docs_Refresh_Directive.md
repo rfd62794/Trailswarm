@@ -173,7 +173,7 @@ List every claim you could not verify and therefore omitted. State no conclusion
 
 | Field | Value |
 |---|---|
-| Status | Blocked |
+| Status | Queued |
 | Assigned to | devin |
 | Branch | directive/pokeagent-pokeagent-docs-refresh-directive |
 | Base branch | - |
@@ -199,4 +199,5 @@ List every claim you could not verify and therefore omitted. State no conclusion
 - 2026-12-06 22:07 · dispatcher · Approved → In progress — dispatched devin on personal-laptop in C:\GitHub\.worktrees\PokeAgent--pokeagent-pokeagent-docs-refresh-directive; lane=default; model=swe-2-1-high; perm=accept-edits; persona=steady-builder; agent_id=01M977GR35CBJGT0082VYMXS2E
 - 2026-12-06 22:08 · dispatcher · launched pid=21128; worktree C:\GitHub\.worktrees\PokeAgent--pokeagent-pokeagent-docs-refresh-directive; resynced: merged main into directive/pokeagent-pokeagent-docs-refresh-directive (261 commit(s), clean); provisioned: uv sync --group vision; uv run --no-project python -c "import shutil, pathlib; shutil.copytree(r'C:\Github\PokeAgent\roms', 'roms', dirs_exist_ok=True); shutil.copytree(r'C:\Github\PokeAgent\kb', 'kb', dirs_exist_ok=True); shutil.copytree(r'C:\Github\PokeAgent\baselines', 'baselines', dirs_exist_ok=True); shutil.copytree(r'C:\Github\PokeAgent\runs\checkpoints', 'runs/checkpoints', dirs_exist_ok=True); pathlib.Path('roms/verify.env').write_text('POKEAGENT_ROM=\"roms/Pokemon Red.gb\"\n')"; permission-mode=accept-edits (no `## Sandbox needs` — default deny)
 - 2026-12-07 07:22 · agentflow-tick · In progress → Blocked — host shutdown/reboot; last activity 2026-12-06T22:08:55, found gone at 2026-12-07T07:14:35 (boot 2026-12-07T07:13:30, trigger lock-takeover); wip/pokeagent-pokeagent-docs-refresh-directive@eb56a4a pushed
+- 2026-12-09 21:27 · devin-laptop-overseer (delegated) · Blocked → Queued — requeue per standing drain rule: dead launch/stale branch/false-stale; recommendation=requeue; under delegate.requeue
 <!-- queue:end -->
