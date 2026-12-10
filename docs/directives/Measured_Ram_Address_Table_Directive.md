@@ -263,7 +263,7 @@ The real observation run needs a game copy and an emulator, which a dispatch doe
 
 | Field | Value |
 |---|---|
-| Status | Review |
+| Status | Done |
 | Assigned to | devin |
 | Branch | directive/pokeagent-measured-ram-address-table |
 | Base branch | - |
@@ -276,4 +276,5 @@ The real observation run needs a game copy and an emulator, which a dispatch doe
 - 2026-11-12 16:37 · devin-laptop-overseer (delegated) · Queued → Approved — devin-laptop-overseer: Robert permanent PokeAgent approval + 2026-11-12 all-personal-repos approval; cloud drain; under delegate.band-normal, delegate.rate-limit
 - 2026-11-12 16:37 · devin-laptop-overseer (delegated) · Approved → Blocked — devin-laptop-overseer: claimed for manual devin --cloud run; under delegate.envelope
 - 2026-11-12 17:34 · devin-laptop-overseer (delegated) · Blocked → Review — devin-laptop-overseer: cloud run verdict done, head a3eebc358fbac1df53eb570f7bbb7c23219f2f85; under delegate.envelope [origin] base commit derived: merge-base of a3eebc358fbac1df53eb570f7bbb7c23219f2f85 and origin/main spent: nothing recorded
+- 2026-12-09 20:00 · agentflow-core · Review → Done — note: merge-gate: pr=#220 head=a3eebc358fbac1df53eb570f7bbb7c23219f2f85 merge=abc1c68b91fc31a3d39829b15791d33a0d6cc532 evidence=C:/Users/cheat/AppData/Local/AgentFlow/personal-laptop/merge_log.jsonl@2026-12-09T19:47:11-05:00; path=merge; closed by agentflow-core
 <!-- queue:end -->
