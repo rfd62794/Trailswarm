@@ -91,3 +91,17 @@ params getter is a dict lookup - no per-step file I/O.
 ## 8. Report
 
 Test tail, line counts, the list of registered params with defaults, anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | devin |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 18:28 · agentflow-tick · none → Queued — suggested by heartbeat: Self-contained, fully specified build; confirm Devin login and one-repo dispatch first.
+<!-- queue:end -->

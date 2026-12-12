@@ -87,3 +87,17 @@ thread from a snapshot copy.
 ## 8. Report
 
 Event schema, PNG path, steps/sec measurement, test tail, anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-09 19:17 · agentflow-tick · none → Queued — suggested by heartbeat: Scope appears already implemented; verify on main, run tests and ROM checks, then close or file gaps.
+<!-- queue:end -->

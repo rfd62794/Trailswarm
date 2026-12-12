@@ -82,3 +82,17 @@ laptop is shared overnight: one ROM run at a time, plain pytest.
 ## 8. Report
 
 The `agentctl ls` output against the scratch agent, the nudge before/after, test tail, and anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-09 00:34 · agentflow-tick · none → Queued — suggested by heartbeat: Likely already built; verify merged, tests and ROM check, then close as duplicate of the PokeAgent row.
+<!-- queue:end -->

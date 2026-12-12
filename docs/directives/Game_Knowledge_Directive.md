@@ -119,3 +119,17 @@ multipliers so the RL selector and the review tool can tune them later.
 ## 8. Report
 
 Tool output with every check, test tail, line counts, and the ROM run's move-choice summary.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-09 00:41 · agentflow-tick · none → Queued — suggested by heartbeat: Needs laptop ROM; items 1-4 appear built, remaining is brain lessons moves plus section 5 checks; duplicate of PokeAgent entry.
+<!-- queue:end -->

@@ -88,3 +88,17 @@ registry if it exists).
 
 Verified ids/menu texts, test tail, ROM numbers (purchase step, battles shared, level reached), anything that did
 not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-09 19:15 · agentflow-tick · none → Queued — suggested by heartbeat: Scope appears already implemented; verify on main, run tests and ROM criteria, then close. Do not rebuild.
+<!-- queue:end -->

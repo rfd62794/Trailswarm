@@ -83,3 +83,17 @@ All scoring pure and tested; behaviour changes limited to trainer-battle lead/sw
 ## 8. Report
 
 Species-book sample, counter table for Brock (or the nearest gym), test tail, anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-09 00:39 · agentflow-tick · none → Queued — suggested by heartbeat: Needs Claude on the laptop with ROM, kb/ and checkpoints; confirm repo, as PokeAgent holds the same directive.
+<!-- queue:end -->

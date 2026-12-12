@@ -74,3 +74,17 @@ merged).
 ## 8. Report
 
 The plan for the next two bosses, ROM purchases/catches/party, test tail, anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 23:46 · agentflow-tick · none → Queued — suggested by heartbeat: Claude builder needs laptop ROM/kb; confirm Opponent Modeling is on main first (species_book/counters absent on disk).
+<!-- queue:end -->
