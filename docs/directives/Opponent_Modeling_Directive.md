@@ -83,3 +83,17 @@ All scoring pure and tested; behaviour changes limited to trainer-battle lead/sw
 ## 8. Report
 
 Species-book sample, counter table for Brock (or the nearest gym), test tail, anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 23:37 · agentflow-tick · none → Queued — suggested by heartbeat: Needs laptop ROM/kb so Claude builds; low priority; add the finish-line metric DIRECTION.md requires before dispatch.
+<!-- queue:end -->

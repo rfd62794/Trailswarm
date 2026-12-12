@@ -170,3 +170,17 @@ touch, inactive after `idle_s` with an injected clock, a second touch extends it
 
 Test tail, line counts, the grid column counts your `grid` returns for n = 1..12 at 1920x1000, and anything in
 section 3 you had to interpret.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 23:42 · agentflow-tick · none → Queued — suggested by heartbeat: Deliverables appear already in src; verify and close rather than rebuild, which could regress token auth.
+<!-- queue:end -->

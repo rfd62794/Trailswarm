@@ -86,3 +86,17 @@ corrections live in a small overrides file applied on top.
 
 Sources used (with URLs and licence note), counts (labels imported, verified by region), test tail, anything that
 did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 23:39 · agentflow-tick · none → Queued — suggested by heartbeat: Deliverables appear present; verify on main with tests and verify_ram.py, then close rather than rebuild.
+<!-- queue:end -->

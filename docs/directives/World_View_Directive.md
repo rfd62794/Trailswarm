@@ -87,3 +87,17 @@ thread from a snapshot copy.
 ## 8. Report
 
 Event schema, PNG path, steps/sec measurement, test tail, anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 23:43 · agentflow-tick · none → Queued — suggested by heartbeat: Scope appears shipped; audit the unproven items and close or narrow the directive, not a rebuild.
+<!-- queue:end -->

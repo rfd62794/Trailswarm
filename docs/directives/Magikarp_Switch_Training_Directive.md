@@ -88,3 +88,17 @@ registry if it exists).
 
 Verified ids/menu texts, test tail, ROM numbers (purchase step, battles shared, level reached), anything that did
 not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 23:44 · agentflow-tick · none → Queued — suggested by heartbeat: Work appears already implemented; verify on main and laptop ROM, then close rather than rebuild.
+<!-- queue:end -->

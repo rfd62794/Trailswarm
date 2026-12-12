@@ -82,3 +82,17 @@ laptop is shared overnight: one ROM run at a time, plain pytest.
 ## 8. Report
 
 The `agentctl ls` output against the scratch agent, the nudge before/after, test tail, and anything that did not fit.
+
+<!-- queue:start -->
+## Queue
+
+| Field | Value |
+|---|---|
+| Status | Queued |
+| Assigned to | claude |
+| Branch | - |
+| Base branch | - |
+
+**Status log**
+- 2026-11-08 18:30 · agentflow-tick · none → Queued — suggested by heartbeat: Implementation appears present on disk; needs test run, ROM check and branch/merge confirmation.
+<!-- queue:end -->
