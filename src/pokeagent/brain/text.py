@@ -3,6 +3,7 @@ from __future__ import annotations
 
 
 def maps_text(s: dict) -> str:
+    """Render the per-map stats table and totals line from a brain state dict."""
     lines = [f"{'map':>4} {'visited':>7} {'blocked':>7} {'warps':>5} {'inter':>5} {'enc':>4} {'npcs':>4} {'jumps':>5}"]
     for mid, e in s["maps"].items():
         lines.append(f"{mid:>4} {e['visited']:>7} {e['blocked']:>7} {e['warps']:>5} {e['interactions']:>5} "
@@ -15,6 +16,10 @@ def maps_text(s: dict) -> str:
 
 
 def map_text(v: dict) -> str:
+    """Render one map view: a one-line error if ``error`` is set, else header, rows, legend.
+
+    An overlay section is appended only when the overlay has cells.
+    """
     if v.get("error"):
         return f"map {v['map']}: {v['error']}"
     out = [f"map {v['map']}  {v['width']}x{v['height']} at ({v['bounds']['min_x']},{v['bounds']['min_y']})"
@@ -30,6 +35,7 @@ def map_text(v: dict) -> str:
 
 
 def tile_text(f: dict) -> str:
+    """Render the facts recorded for one tile, skipping empty or missing sections."""
     lines = [f"map {f['map']} tile ({f['x']},{f['y']})  kind={f['kind']}"
              + (f"  override={f['tile_kind_override']}" if f.get("tile_kind_override") else "")]
     for label in ("visited", "encounters"):
@@ -47,6 +53,10 @@ def tile_text(f: dict) -> str:
 
 
 def diff_text(d: dict) -> str:
+    """Render a summary line per changed map field and changed global key.
+
+    Returns "(no differences)" when no lines are produced.
+    """
     lines = []
     for mid, e in d.get("maps", {}).items():
         if e.get("added") or e.get("removed"):
@@ -68,6 +78,7 @@ def diff_text(d: dict) -> str:
 
 
 def edits_text(recs: list) -> str:
+    """Render one line per edit journal record, or "(journal empty)" if there are none."""
     return "\n".join(f"{e.get('id', '?'):>12} {e.get('ts', '')} {e.get('op', '')} map={e.get('map')} "
                      f"key={e.get('key')} value={e.get('value')} note={e.get('note', '')} by={e.get('by', '')}"
                      for e in recs) or "(journal empty)"
