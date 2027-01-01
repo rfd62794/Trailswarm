@@ -1,8 +1,9 @@
 """Tiny gym-style env over PyBoyEmulator for segment RL (exploration lane).
 
-Observation = (map_id, x, y) — compact enough for tabular methods; richer state
-(local tile window, textbox, goals) is a later experiment. Actions = the 6
-direction/A/B buttons. Reward = +1 on the goal detector, -0.01 per step.
+Observation = (map_id, x, y, box_open, facing, in_battle, hp_bucket, bag_n) —
+compact enough for tabular methods, rich enough to distinguish movement,
+menus, battles and carrying items. Actions = the 6 direction/A/B buttons.
+Reward = +1 on the goal detector, -0.01 per step.
 """
 from __future__ import annotations
 
