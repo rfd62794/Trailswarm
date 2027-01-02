@@ -22,7 +22,7 @@ Details, dates and caveats are in [docs/RESULTS.md](docs/RESULTS.md).
 
 **Explorer backbone with behaviours.** Each step, an ordered list of small behaviours (`src/pokeagent/explorer/behaviours/`) is tried in turn and the first one that applies picks the button: readiness, battle, menus, healing, catching, goto, replaying known beats, planning toward a goal, and frontier exploration as the fallback. Each behaviour is one module with one job, and every decision is logged with its reason.
 
-**Goal ladder.** Progress is measured against a chain of 131 goals from New Game to Hall of Fame, stored as data in `src/pokeagent/data/campaign.json`. Each goal has a RAM-based detector (map entered, badge bit, item in bag, and so on). Goals that need abilities the agent lacks (Cut, Surf, puzzle mazes) are tagged and never targeted. See [docs/campaign_goals.md](docs/campaign_goals.md).
+**Goal ladder.** Progress is measured against a chain of 132 goals from New Game to Hall of Fame, stored as data in `src/pokeagent/data/campaign.json`. Each goal has a RAM-based detector (map entered, badge bit, item in bag, and so on). Goals that need abilities the agent lacks (Cut, Surf, puzzle mazes) are tagged and never targeted. See [docs/campaign_goals.md](docs/campaign_goals.md).
 
 **Segment curriculum with checkpoints.** A segment is the stretch between two goals. The first time a run reaches a goal it saves an emulator state under `runs/checkpoints/`. The curriculum then starts each job from the previous segment's best checkpoint and stops when its own goal lands, so a hard segment can be retried many times without replaying the opening. Slots go mostly to unsolved segments, some to the frontier, some to polishing. A faster solve only counts once a re-run with the same inputs reproduces it, and a segment that keeps failing is split at the maps its failures reached. See [docs/SEGMENTS.md](docs/SEGMENTS.md).
 
@@ -106,7 +106,7 @@ docs/              design notes, results, directives
 - [docs/CLI.md](docs/CLI.md): every `pokeagent` subcommand and the three main tools
 - [docs/TRAINING.md](docs/TRAINING.md): the training controller, grinding, bandit, novelty, build selection, save library
 - [docs/OPERATING.md](docs/OPERATING.md): how a run is launched and watched, and the window model
-- [docs/campaign_goals.md](docs/campaign_goals.md): the 131-goal ladder and its detectors
+- [docs/campaign_goals.md](docs/campaign_goals.md): the 132-goal ladder and its detectors
 - [docs/SEGMENTS.md](docs/SEGMENTS.md): segments, checkpoints and the curriculum
 - [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md): verified facts about the ROM and RAM
 - [docs/ROADMAP.md](docs/ROADMAP.md): layers, prior art and phases
