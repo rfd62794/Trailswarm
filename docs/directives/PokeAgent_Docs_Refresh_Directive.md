@@ -173,7 +173,7 @@ List every claim you could not verify and therefore omitted. State no conclusion
 
 | Field | Value |
 |---|---|
-| Status | Approved |
+| Status | In progress |
 | Assigned to | devin |
 | Branch | directive/pokeagent-pokeagent-docs-refresh-directive |
 | Base branch | - |
@@ -201,4 +201,5 @@ List every claim you could not verify and therefore omitted. State no conclusion
 - 2026-12-07 07:22 · agentflow-tick · In progress → Blocked — host shutdown/reboot; last activity 2026-12-06T22:08:55, found gone at 2026-12-07T07:14:35 (boot 2026-12-07T07:13:30, trigger lock-takeover); wip/pokeagent-pokeagent-docs-refresh-directive@eb56a4a pushed
 - 2026-12-09 21:27 · devin-laptop-overseer (delegated) · Blocked → Queued — requeue per standing drain rule: dead launch/stale branch/false-stale; recommendation=requeue; under delegate.requeue
 - 2026-12-31 22:31 · devin-hometower-overseer (delegated) · Queued → Approved — lint override: same findings Robert overrode 2026-11-15: runs/ paths are gitignored names the directive only cites, docs/CLI.md|TRAINING.md|OPERATING.md are files the directive itself creates (forward-ref class); under delegate.band-normal, delegate.rate-limit
+- 2027-01-02 04:11 · dispatcher · Approved → In progress — dispatched devin on hometower in C:\GitHub\.worktrees\PokeAgent--pokeagent-pokeagent-docs-refresh-directive; lane=default; model=swe-2-1-high; perm=accept-edits; persona=steady-builder; agent_id=01MBATP3J1DNXAGRQDRCAVY165
 <!-- queue:end -->
