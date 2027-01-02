@@ -173,12 +173,12 @@ List every claim you could not verify and therefore omitted. State no conclusion
 
 | Field | Value |
 |---|---|
-| Status | In progress |
+| Status | Review |
 | Assigned to | devin |
 | Branch | directive/pokeagent-pokeagent-docs-refresh-directive |
 | Base branch | - |
 | Base commit | 8d9e0e2e6a8da2a220c6f8fd046426456349b405 |
-| Head commit | 9dc6192427612c4a620a506b582fad91141fc446 |
+| Head commit | e6943ba15e4614802b37f4bd05cf3484ce27e350 |
 | Head remote | rfd62794/trailswarm |
 
 **Status log**
@@ -203,4 +203,5 @@ List every claim you could not verify and therefore omitted. State no conclusion
 - 2026-12-31 22:31 · devin-hometower-overseer (delegated) · Queued → Approved — lint override: same findings Robert overrode 2026-11-15: runs/ paths are gitignored names the directive only cites, docs/CLI.md|TRAINING.md|OPERATING.md are files the directive itself creates (forward-ref class); under delegate.band-normal, delegate.rate-limit
 - 2027-01-02 04:11 · dispatcher · Approved → In progress — dispatched devin on hometower in C:\GitHub\.worktrees\PokeAgent--pokeagent-pokeagent-docs-refresh-directive; lane=default; model=swe-2-1-high; perm=accept-edits; persona=steady-builder; agent_id=01MBATP3J1DNXAGRQDRCAVY165
 - 2027-01-02 04:12 · dispatcher · launched pid=5072; worktree C:\GitHub\.worktrees\PokeAgent--pokeagent-pokeagent-docs-refresh-directive; resynced: merged main into directive/pokeagent-pokeagent-docs-refresh-directive (268 commit(s), clean); provisioned: uv sync --frozen; permission-mode=accept-edits (no `## Sandbox needs` — default deny)
+- 2027-01-02 04:27 · devin (delegated) · In progress → Review — Docs refresh updated for current 132-goal ladder (catch_abra) and prior audit; e6943ba pushed. Diff stat: 11 files, +467/-130. Required checks: Python 3.12.12; 3603 collected; targeted 41 passed. Extra full suite: 3529 passed, 73 skipped, 1 failed (gitignored kb/rom_tables.json absent in this worktree).; under delegate.envelope [origin] spent: devin 0 min est. n/a
 <!-- queue:end -->
